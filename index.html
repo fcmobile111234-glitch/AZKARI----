@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102d29">
+<title>أذكاري | Azkari</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f2eb;--surface:#fffefa;--surface2:#f7f5ed;--ink:#1d302c;--muted:#71817a;--green:#17483e;--green2:#246657;--gold:#c6a768;--line:#e8e3d5;--shadow:0 16px 45px rgba(23,55,45,.08)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Cairo, sans-serif;transition:.25s}
+body.dark{--bg:#101b19;--surface:#192925;--surface2:#21342e;--ink:#eef2e9;--muted:#a8b8ae;--green:#9ac8b3;--green2:#b5d8c7;--gold:#d1b477;--line:#344941;--shadow:0 16px 45px rgba(0,0,0,.2)}
+button{font:inherit;cursor:pointer}
+.hero{position:relative;overflow:hidden;background:radial-gradient(circle at 15% 15%,rgba(198,167,104,.2),transparent 28%),linear-gradient(125deg,#0d2925,#17483e 58%,#236454);color:#fff;padding:34px 20px 70px}
+.hero:before,.hero:after{content:"۞";position:absolute;color:rgba(222,203,153,.11);font-size:180px;line-height:1}.hero:before{left:-25px;top:-50px}.hero:after{right:8%;bottom:-105px;font-size:240px}
+.topbar{max-width:1120px;margin:auto;display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}
+.brand{display:flex;align-items:center;gap:12px}.brandmark{width:45px;height:45px;border:1px solid rgba(224,203,151,.65);border-radius:15px;display:grid;place-items:center;color:#e1c889;font-size:25px}.brandname{font-weight:800;font-size:22px;line-height:1.2}.brandname small{display:block;direction:ltr;text-align:right;font-size:11px;letter-spacing:2px;color:#d7c99f;font-weight:600}
+.iconbtn{border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;border-radius:13px;padding:10px 13px}
+.hero-content{max-width:1120px;margin:58px auto 0;position:relative;z-index:1;text-align:center}
+.eyebrow{color:#e3cd94;font-size:12px;letter-spacing:2px;font-weight:700}.hero h1{font-size:clamp(34px,6vw,58px);line-height:1.3;margin:12px 0 7px;font-weight:800}.hero h1 span{color:#e0c98f}.hero p{color:#d6e1da;margin:0;font-size:15px}
+.hero-meta{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:25px}.pill{border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);border-radius:99px;padding:8px 14px;font-size:12px;color:#f3eddd}
+main{max-width:1040px;margin:-35px auto 0;padding:0 18px 55px;position:relative;z-index:2}
+.switcher{display:grid;grid-template-columns:1fr 1fr;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:10px;box-shadow:var(--shadow)}
+.tab{border:0;border-radius:14px;padding:16px 12px;background:transparent;color:var(--muted);font-weight:800;font-size:16px;transition:.2s}.tab.active{background:var(--green);color:#fff;box-shadow:0 7px 18px rgba(23,72,62,.2)}.tab span{display:block;font-size:11px;font-weight:500;opacity:.75;margin-top:2px}
+.intro{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:28px 2px 15px}.intro h2{font-size:22px;margin:0;color:var(--ink)}.intro p{font-size:12px;color:var(--muted);margin:4px 0 0}
+.progressbox{min-width:155px}.progress-label{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-bottom:7px}.track{height:7px;border-radius:99px;background:var(--line);overflow:hidden}.fill{height:100%;width:0;background:linear-gradient(90deg,var(--gold),#e0c98f);border-radius:99px;transition:width .25s}
+.cards{display:grid;gap:13px}.dhikr{background:var(--surface);border:1px solid var(--line);border-radius:19px;padding:22px 24px;box-shadow:0 5px 20px rgba(23,55,45,.035);transition:.2s}.dhikr.done{border-color:rgba(76,143,111,.55);background:linear-gradient(110deg,var(--surface),rgba(95,151,117,.09))}
+.cardtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}.tag{font-size:11px;color:var(--green2);background:var(--surface2);padding:5px 10px;border-radius:99px}.counter{font-size:12px;color:var(--muted);font-weight:700}.dhikrtext{font-family:Amiri,serif;font-size:clamp(23px,3vw,29px);line-height:2.05;text-align:center;margin:4px 0 14px;color:var(--ink)}
+.reference{font-size:11px;color:var(--muted);text-align:center;margin-bottom:17px}.cardactions{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap}.countbtn{min-width:72px;min-height:48px;font-size:21px;border:0;border-radius:13px;padding:11px 18px;background:var(--green);color:white;font-weight:800;box-shadow:0 6px 15px rgba(23,72,62,.16);transition:.15s}.countbtn:active{transform:scale(.97)}.countbtn:disabled{background:#72877c;opacity:.7;cursor:default}.resetbtn{border:1px solid var(--line);background:var(--surface2);color:var(--muted);border-radius:12px;padding:10px 13px;font-size:12px}
+.complete{display:none;color:#39815d;font-size:12px;font-weight:700}.dhikr.done .complete{display:inline}
+.footer{text-align:center;color:var(--muted);font-size:11px;margin:28px 0 0}.footer strong{color:var(--gold)}
+.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);background:#163d33;color:white;padding:11px 18px;border-radius:99px;font-size:12px;opacity:0;pointer-events:none;transition:.25s;z-index:9}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:600px){.hero{padding-top:22px}.hero-content{margin-top:42px}.brandname{font-size:19px}.intro{align-items:start;flex-direction:column}.progressbox{width:100%}.dhikr{padding:18px 15px}.switcher{gap:7px;padding:7px}.tab{font-size:14px;padding:13px 7px}.hero p{font-size:13px}}
+</style>
+</head>
+<body>
+<header class="hero">
+ <div class="topbar">
+  <div class="brand"><div class="brandmark">۞</div><div class="brandname">أذكاري<small>AZKARI</small></div></div>
+  <button class="iconbtn" id="themeBtn" aria-label="تغيير المظهر">☾ المظهر</button>
+ </div>
+ <div class="hero-content">
+  <div class="eyebrow">سَكِينَةٌ لِلْقَلْبِ وَطُمَأْنِينَةٌ لِلرُّوحِ</div>
+  <h1>ابدأ يومك بذكر <span>الله</span></h1>
+  <p>لحظات من الذكر.. بركة في يومك وراحة لقلبك</p>
+  <div class="hero-meta"><div class="pill">✦ أذكار الصباح</div><div class="pill">✦ أذكار المساء</div><div class="pill">✦ تابع إنجازك</div></div>
+ </div>
+</header>
+<main>
+ <nav class="switcher" aria-label="اختيار الأذكار">
+  <button class="tab active" id="morningTab">☀ أذكار الصباح<span>ابدأ يومك بذكر الله</span></button>
+  <button class="tab" id="eveningTab">☾ أذكار المساء<span>اختم يومك بالطمأنينة</span></button>
+ </nav>
+ <section class="intro">
+  <div><h2 id="sectionTitle">أذكار الصباح</h2><p id="sectionDesc">اقرأ الذكر واضغط على زر التسبيح حتى تكمل العدد.</p></div>
+  <div class="progressbox"><div class="progress-label"><span>إنجازك اليوم</span><strong id="progressText">0%</strong></div><div class="track"><div class="fill" id="progressFill"></div></div></div>
+ </section>
+ <section class="cards" id="cards"></section>
+ <div class="footer">﴿ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ ﴾<br><strong>أذكاري · AZKARI</strong></div>
+</main>
+<div class="toast" id="toast">أحسنت، تقبّل الله منك</div>
+<script>
+const morning=[
+{text:"أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ. رَبِّ أَسْأَلُكَ خَيْرَ هَذَا الْيَوْمِ وَخَيْرَ مَا بَعْدَهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ هَذَا الْيَوْمِ وَشَرِّ مَا بَعْدَهُ. رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ.",count:1,ref:"رواه مسلم"},
+{text:"اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ.",count:1,ref:"رواه الترمذي"},
+{text:"سُبْحَانَ اللَّهِ وَبِحَمْدِهِ.",count:100,ref:"رواه مسلم"},
+{text:"لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ.",count:10,ref:"ورد في أذكار الصباح"},
+{text:"اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي دِينِي وَدُنْيَايَ وَأَهْلِي وَمَالِي.",count:1,ref:"رواه أبو داود"},
+{text:"قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ.",count:3,ref:"سورة الإخلاص"},
+{text:"قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِنْ شَرِّ مَا خَلَقَ ۝ وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝ وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۝ وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ.",count:3,ref:"سورة الفلق"},
+{text:"قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَهِ النَّاسِ ۝ مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَالنَّاسِ.",count:3,ref:"سورة الناس"}
+,{text:"اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ.",count:1,ref:"آية الكرسي — سورة البقرة: 255"}
+,{text:"اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَٰهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي، فَاغْفِرْ لِي، فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ.",count:1,ref:"سيد الاستغفار — صحيح البخاري"}
+,{text:"بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ.",count:3,ref:"رواه أبو داود والترمذي"}
+,{text:"رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ نَبِيًّا.",count:3,ref:"رواه أبو داود والترمذي"}
+,{text:"اللَّهُمَّ إِنِّي أَصْبَحْتُ أُشْهِدُكَ، وَأُشْهِدُ حَمَلَةَ عَرْشِكَ، وَمَلَائِكَتَكَ، وَجَمِيعَ خَلْقِكَ، أَنَّكَ أَنْتَ اللَّهُ لَا إِلَٰهَ إِلَّا أَنْتَ وَحْدَكَ لَا شَرِيكَ لَكَ، وَأَنَّ مُحَمَّدًا عَبْدُكَ وَرَسُولُكَ.",count:4,ref:"ورد في سنن أبي داود"}
+,{text:"اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلَٰهَ إِلَّا أَنْتَ. اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْكُفْرِ وَالْفَقْرِ، وَأَعُوذُ بِكَ مِنْ عَذَابِ الْقَبْرِ، لَا إِلَٰهَ إِلَّا أَنْتَ.",count:3,ref:"رواه أبو داود"}
+,
+{text:"الْحَمْدُ لِلَّهِ وَحْدَهُ، وَالصَّلَاةُ وَالسَّلَامُ عَلَى مَنْ لَا نَبِيَّ بَعْدَهُ.",count:1,ref:"من أذكار حصن المسلم"},
+{text:"اللَّهُمَّ إِنِّي أَصْبَحْتُ أُشْهِدُكَ، وَأُشْهِدُ حَمَلَةَ عَرْشِكَ، وَمَلَائِكَتَكَ، وَجَمِيعَ خَلْقِكَ، أَنَّكَ أَنْتَ اللَّهُ لَا إِلَهَ إِلَّا أَنْتَ وَحْدَكَ لَا شَرِيكَ لَكَ، وَأَنَّ مُحَمَّدًا عَبْدُكَ وَرَسُولُكَ.",count:4,ref:"أبو داود، الأدب المفرد، والنسائي"},
+{text:"اللَّهُمَّ مَا أَصْبَحَ بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لَا شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ.",count:1,ref:"أبو داود والنسائي"},
+{text:"حَسْبِيَ اللَّهُ لَا إِلَهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ.",count:7,ref:"أبو داود"},
+{text:"اللَّهُمَّ عَالِمَ الْغَيْبِ وَالشَّهَادَةِ، فَاطِرَ السَّمَاوَاتِ وَالْأَرْضِ، رَبَّ كُلِّ شَيْءٍ وَمَلِيكَهُ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ، أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي وَمِنْ شَرِّ الشَّيْطَانِ وَشِرْكِهِ.",count:1,ref:"الترمذي وأبو داود"},
+{text:"أَصْبَحْنَا عَلَى فِطْرَةِ الْإِسْلَامِ، وَعَلَى كَلِمَةِ الْإِخْلَاصِ، وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ ﷺ، وَعَلَى مِلَّةِ أَبِينَا إِبْرَاهِيمَ حَنِيفًا مُسْلِمًا وَمَا كَانَ مِنَ الْمُشْرِكِينَ.",count:1,ref:"أحمد"},
+{text:"اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا.",count:1,ref:"ابن ماجه"},
+{text:"سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ.",count:3,ref:"مسلم"},
+{text:"اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ.",count:10,ref:"ورد في فضل الصلاة على النبي ﷺ"},
+{text:"أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ.",count:100,ref:"البخاري ومسلم"},
+{text:"لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ.",count:100,ref:"البخاري ومسلم"},
+{text:"سُبْحَانَ اللَّهِ وَبِحَمْدِهِ.",count:100,ref:"مسلم"}
+];
+const evening=[
+{text:"أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ. رَبِّ أَسْأَلُكَ خَيْرَ هَذِهِ اللَّيْلَةِ وَخَيْرَ مَا بَعْدَهَا، وَأَعُوذُ بِكَ مِنْ شَرِّ هَذِهِ اللَّيْلَةِ وَشَرِّ مَا بَعْدَهَا.",count:1,ref:"رواه مسلم"},
+{text:"اللَّهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ الْمَصِيرُ.",count:1,ref:"رواه الترمذي"},
+{text:"سُبْحَانَ اللَّهِ وَبِحَمْدِهِ.",count:100,ref:"رواه مسلم"},
+{text:"أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ.",count:3,ref:"رواه مسلم"},
+{text:"اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي دِينِي وَدُنْيَايَ وَأَهْلِي وَمَالِي.",count:1,ref:"رواه أبو داود"},
+{text:"قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ.",count:3,ref:"سورة الإخلاص"},
+{text:"قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِنْ شَرِّ مَا خَلَقَ ۝ وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝ وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۝ وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ.",count:3,ref:"سورة الفلق"},
+{text:"قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَهِ النَّاسِ ۝ مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَالنَّاسِ.",count:3,ref:"سورة الناس"}
+,{text:"اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ.",count:1,ref:"آية الكرسي — سورة البقرة: 255"}
+,{text:"اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَٰهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي، فَاغْفِرْ لِي، فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ.",count:1,ref:"سيد الاستغفار — صحيح البخاري"}
+,{text:"بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ.",count:3,ref:"رواه أبو داود والترمذي"}
+,{text:"رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ نَبِيًّا.",count:3,ref:"رواه أبو داود والترمذي"}
+,{text:"اللَّهُمَّ إِنِّي أَمْسَيْتُ أُشْهِدُكَ، وَأُشْهِدُ حَمَلَةَ عَرْشِكَ، وَمَلَائِكَتَكَ، وَجَمِيعَ خَلْقِكَ، أَنَّكَ أَنْتَ اللَّهُ لَا إِلَٰهَ إِلَّا أَنْتَ وَحْدَكَ لَا شَرِيكَ لَكَ، وَأَنَّ مُحَمَّدًا عَبْدُكَ وَرَسُولُكَ.",count:4,ref:"ورد في سنن أبي داود"}
+,{text:"اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلَٰهَ إِلَّا أَنْتَ. اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْكُفْرِ وَالْفَقْرِ، وَأَعُوذُ بِكَ مِنْ عَذَابِ الْقَبْرِ، لَا إِلَٰهَ إِلَّا أَنْتَ.",count:3,ref:"رواه أبو داود"}
+,
+{text:"اللَّهُمَّ إِنِّي أَمْسَيْتُ أُشْهِدُكَ، وَأُشْهِدُ حَمَلَةَ عَرْشِكَ، وَمَلَائِكَتَكَ، وَجَمِيعَ خَلْقِكَ، أَنَّكَ أَنْتَ اللَّهُ لَا إِلَهَ إِلَّا أَنْتَ وَحْدَكَ لَا شَرِيكَ لَكَ، وَأَنَّ مُحَمَّدًا عَبْدُكَ وَرَسُولُكَ.",count:4,ref:"أبو داود، الأدب المفرد، والنسائي"},
+{text:"اللَّهُمَّ مَا أَمْسَى بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لَا شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ.",count:1,ref:"أبو داود والنسائي"},
+{text:"اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلَهَ إِلَّا أَنْتَ. اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْكُفْرِ وَالْفَقْرِ، وَأَعُوذُ بِكَ مِنْ عَذَابِ الْقَبْرِ، لَا إِلَهَ إِلَّا أَنْتَ.",count:3,ref:"أبو داود"},
+{text:"حَسْبِيَ اللَّهُ لَا إِلَهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ.",count:7,ref:"أبو داود"},
+{text:"اللَّهُمَّ عَالِمَ الْغَيْبِ وَالشَّهَادَةِ، فَاطِرَ السَّمَاوَاتِ وَالْأَرْضِ، رَبَّ كُلِّ شَيْءٍ وَمَلِيكَهُ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ، أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي وَمِنْ شَرِّ الشَّيْطَانِ وَشِرْكِهِ.",count:1,ref:"الترمذي وأبو داود"},
+{text:"أَمْسَيْنَا عَلَى فِطْرَةِ الْإِسْلَامِ، وَعَلَى كَلِمَةِ الْإِخْلَاصِ، وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ ﷺ، وَعَلَى مِلَّةِ أَبِينَا إِبْرَاهِيمَ حَنِيفًا مُسْلِمًا وَمَا كَانَ مِنَ الْمُشْرِكِينَ.",count:1,ref:"أحمد"},
+{text:"أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ.",count:3,ref:"مسلم"},
+{text:"اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَ هَذِهِ اللَّيْلَةِ فَتْحَهَا وَنَصْرَهَا وَنُورَهَا وَبَرَكَتَهَا وَهُدَاهَا، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِيهَا وَشَرِّ مَا بَعْدَهَا.",count:1,ref:"أبو داود"},
+{text:"اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ.",count:10,ref:"ورد في فضل الصلاة على النبي ﷺ"}
+];
+let mode='morning',counts={morning:{},evening:{}};
+const DATA_VERSION='2';
+if(localStorage.getItem('azkari-data-version')!==DATA_VERSION){localStorage.removeItem('azkari-counts');localStorage.setItem('azkari-data-version',DATA_VERSION);}
+try{counts=JSON.parse(localStorage.getItem('azkari-counts'))||counts}catch(e){}
+const $=id=>document.getElementById(id);
+function render(){
+ const data=mode==='morning'?morning:evening;
+ $('sectionTitle').textContent=mode==='morning'?'أذكار الصباح':'أذكار المساء';
+ $('sectionDesc').textContent='عدد الأذكار في هذه الصفحة: '+data.length+' · اقرأ الذكر وأكمل عدد التكرار المحدد.';
+ $('morningTab').classList.toggle('active',mode==='morning');$('eveningTab').classList.toggle('active',mode==='evening');
+ $('cards').innerHTML='';
+ data.forEach((d,i)=>{
+  const n=counts[mode][i]||0,done=n>=d.count;
+  const card=document.createElement('article');card.className='dhikr'+(done?' done':'');
+  const top=document.createElement('div');top.className='cardtop';
+  top.innerHTML='<span class="tag">'+(mode==='morning'?'ذكر الصباح':'ذكر المساء')+'</span><span class="counter">التكرار: '+Math.min(n,d.count)+' / '+d.count+'</span>';
+  const t=document.createElement('div');t.className='dhikrtext';t.textContent=d.text;
+  const ref=document.createElement('div');ref.className='reference';ref.textContent=d.ref;
+  const actions=document.createElement('div');actions.className='cardactions';
+  const btn=document.createElement('button');btn.className='countbtn';btn.textContent=done?'✓':String(Math.min(n+1,d.count));btn.disabled=done;
+  btn.onclick=()=>{counts[mode][i]=Math.min((counts[mode][i]||0)+1,d.count);localStorage.setItem('azkari-counts',JSON.stringify(counts));render();if(counts[mode][i]===d.count)toast('أحسنت، تقبّل الله منك');};
+  const reset=document.createElement('button');reset.className='resetbtn';reset.textContent='إعادة العداد ↺';reset.onclick=()=>{counts[mode][i]=0;localStorage.setItem('azkari-counts',JSON.stringify(counts));render()};
+  const complete=document.createElement('span');complete.className='complete';complete.textContent='✓ تمّ الذكر';
+  actions.append(btn,reset,complete);card.append(top,t,ref,actions);$('cards').append(card);
+ });
+ const total=data.reduce((s,d)=>s+d.count,0),done=data.reduce((s,d,i)=>s+Math.min(counts[mode][i]||0,d.count),0),pct=Math.round(done/total*100);
+ $('progressText').textContent=pct+'%';$('progressFill').style.width=pct+'%';
+}
+function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),1800)}
+$('morningTab').onclick=()=>{mode='morning';render()};$('eveningTab').onclick=()=>{mode='evening';render()};
+$('themeBtn').onclick=()=>{document.body.classList.toggle('dark');localStorage.setItem('azkari-dark',document.body.classList.contains('dark'));$('themeBtn').textContent=document.body.classList.contains('dark')?'☀ المظهر':'☾ المظهر'};
+if(localStorage.getItem('azkari-dark')==='true'){document.body.classList.add('dark');$('themeBtn').textContent='☀ المظهر'}
+render();
+</script>
+</body></html>
